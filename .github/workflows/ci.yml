@@ -1,0 +1,19 @@
+name: Simple Docker CI
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Завантажити код з репозиторію
+        uses: actions/checkout@v4
+
+      - name: 2. Зібрати Docker-образ
+        run: docker build -t my-app:latest .
+
+      - name: 3. Запустити базовий тест (перевірка запуску контейнера)
+        run: docker run --rm my-app:latest | grep "Hello"
